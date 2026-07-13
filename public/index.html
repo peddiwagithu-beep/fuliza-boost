@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="FulizaBoost - Boost your Safaricom Fuliza limit instantly with M-Pesa" />
+<meta name="theme-color" content="#2e7d32" />
+<title>FulizaBoost – Boost Your Fuliza Limit Instantly</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- STK Overlay -->
+<div class="stk-overlay" id="stkOverlay">
+  <div class="stk-sheet">
+    <div class="stk-logo"><span>M-PESA</span></div>
+    <div id="stkStep1">
+      <div class="stk-title">Enter M-Pesa PIN</div>
+      <div class="stk-sub">A payment request has been sent to your phone.<br>Enter your M-Pesa PIN on your phone to confirm, then tap the button below.</div>
+      <div class="stk-amount" id="stkAmount">KSH 0</div>
+      <div class="stk-phone" id="stkPhone">Phone: 0700000000</div>
+      <div class="stk-timer">Request expires in <span id="stkCountdown">60</span>s</div>
+      <button class="btn btn-primary btn-lg" onclick="confirmPayment()">I've Entered My PIN ✓</button>
+      <button class="stk-cancel" onclick="cancelStk()">Cancel</button>
+    </div>
+    <div id="stkStep2" style="display:none">
+      <div class="stk-spinner"></div>
+      <div class="stk-progress-label" id="stkProgressLabel">Processing payment…</div>
+      <div class="stk-progress-bar"><div class="stk-progress-fill" id="stkProgressFill"></div></div>
+      <p class="text-center muted" style="font-size:13px;">Please wait while we verify your payment and boost your limit.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Landing Page -->
+<div class="page active" id="page-landing">
+  <div class="header">
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="logo">F<span>Ú</span>LIZA</span>
+      <span class="logo-badge">BOOST</span>
+    </div>
+    <div id="landingAuthNav" style="display:flex;gap:8px;align-items:center;"></div>
+  </div>
+  <div class="content">
+    <!-- Hero Section -->
+    <div style="text-align:center;margin:24px 0;">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Rent ni due? USITENSE.</div>
+      <h1 class="hero-title">Boost Your <span class="green">Fuliza</span> Limit</h1>
+      <p class="hero-sub">Instantly increase your Safaricom Fuliza loan limit. Join 50,000+ happy members who've already boosted their limits with us.</p>
+      <button class="btn btn-primary btn-lg" onclick="heroCTAClick()" style="max-width:340px;">Get Started Now ➜</button>
+      <p class="hero-note">Starting from just KSH 50</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-value">50K+</div><div class="stat-label">Happy Members</div></div>
+      <div class="stat-card"><div class="stat-value">KSH 80K</div><div class="stat-label">Max Boost</div></div>
+      <div class="stat-card"><div class="stat-value">&lt; 1 Min</div><div class="stat-label">Processing</div></div>
+      <div class="stat-card"><div class="stat-value">24/7</div><div class="stat-label">Available</div></div>
+    </div>
+
+    <!-- Features Section -->
+    <h2 style="font-size:16px;font-weight:800;text-align:center;margin:24px 0 12px;">Why Choose FulizaBoost?</h2>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">⚡</div><div><div class="feature-title">Instant Boost</div><div class="feature-desc">Your Fuliza limit is increased immediately after payment.</div></div></div>
+      <div class="feature-card"><div class="feature-icon">🔒</div><div><div class="feature-title">Secure & Safe</div><div class="feature-desc">Powered by M-Pesa STK push. Your money is protected.</div></div></div>
+      <div class="feature-card"><div class="feature-icon">👥</div><div><div class="feature-title">Trusted</div><div class="feature-desc">Over 50,000 Kenyans have boosted with us.</div></div></div>
+      <div class="feature-card"><div class="feature-icon">⭐</div><div><div class="feature-title">Affordable</div><div class="feature-desc">Starting from just KSH 50 to boost KSH 1,000.</div></div></div>
+    </div>
+
+    <!-- Pricing Banner -->
+    <div class="pricing-banner">
+      <h2>7 Boost Packages Available</h2>
+      <p>Boost from KSH 1,000 to KSH 80,000</p>
+      <button class="btn btn-white btn-sm" onclick="heroCTAClick()" style="padding:10px 28px;border-radius:10px;">View Packages ➜</button>
+    </div>
+
+    <!-- CTA Button -->
+    <div style="text-align:center;padding:24px 0;">
+      <button class="btn btn-primary btn-lg" onclick="heroCTAClick()" style="max-width:340px;">Boost My Fuliza Now ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- Packages Page -->
+<div class="page" id="page-packages">
+  <div class="header">
+    <button class="header-back" onclick="navigate('landing')">← Back</button>
+    <span class="logo" style="font-size:16px;">SELECT PACKAGE</span>
+    <div style="width:60px;"></div>
+  </div>
+  <div class="content">
+    <div class="mb-4">
+      <label class="field-label">M-Pesa Phone Number</label>
+      <div class="input-wrap">
+        <span class="input-icon">📞</span>
+        <input type="tel" id="phoneInput" placeholder="e.g. 0712 345 678" oninput="validatePhoneInput()" />
+      </div>
+      <div class="field-error" id="phoneError">Please enter a valid M-Pesa phone number</div>
+    </div>
+
+    <div class="packages-title">Select Your Boost Package</div>
+    <div class="packages-grid" id="packagesGrid"></div>
+
+    <div class="summary-box" id="summaryBox" style="display:none;">
+      <div class="summary-row"><span class="label">Boost Amount</span><span class="value green" id="sumBoost">—</span></div>
+      <div class="summary-row"><span class="label">Service Fee</span><span class="value" id="sumFee">—</span></div>
+      <div class="summary-row total"><span class="label" style="font-weight:700;">Total to Pay</span><span class="value" id="sumTotal">—</span></div>
+    </div>
+
+    <button class="btn btn-primary btn-lg" id="proceedBtn" onclick="proceedToPayment()" style="display:none;">Proceed to Pay ➜</button>
+  </div>
+</div>
+
+<!-- Payment Confirmation Page -->
+<div class="page" id="page-payment">
+  <div class="header">
+    <button class="header-back" onclick="navigate('packages')">← Back</button>
+    <span class="logo" style="font-size:16px;">PAYMENT</span>
+    <div style="width:60px;"></div>
+  </div>
+  <div class="content">
+    <div class="payment-header-card">
+      <h2>Payment Confirmation</h2>
+      <p>Review your order before paying</p>
+    </div>
+    <div class="card mb-4">
+      <div class="payment-details-row"><span class="lbl">Boost Amount</span><span class="val green" id="payBoost">—</span></div>
+      <div class="payment-details-row"><span class="lbl">Service Fee</span><span class="val" id="payFee">—</span></div>
+      <div class="payment-details-row"><span class="lbl">M-Pesa Number</span><span class="val" id="payPhone">—</span></div>
+      <div class="payment-details-row"><span class="lbl" style="font-weight:700;">Total</span><span class="val green" id="payTotal" style="font-size:16px;">—</span></div>
+    </div>
+
+    <div class="card mb-4" style="background:var(--primary-light);border-color:var(--primary);">
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span style="font-size:20px;flex-shrink:0;">🔒</span>
+        <div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:3px;">Secure M-Pesa Payment</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.5;">An STK push will be sent to your phone. Enter your M-Pesa PIN to confirm. Your limit will be boosted instantly after payment.</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-lg" onclick="initiatePayment()">Pay with M-Pesa 📱</button>
+  </div>
+</div>
+
+<!-- Success Page -->
+<div class="page" id="page-success">
+  <div class="header">
+    <div style="width:60px;"></div>
+    <span class="logo" style="font-size:16px;">SUCCESS</span>
+    <div style="width:60px;"></div>
+  </div>
+  <div class="content">
+    <div class="success-hero">
+      <div class="success-check">✅</div>
+      <div class="success-title">Limit Boosted!</div>
+      <div class="success-sub">Your Fuliza limit has been successfully updated</div>
+    </div>
+
+    <div class="fuliza-display">
+      <div class="fuliza-display-label">Available Fuliza</div>
+      <div class="fuliza-display-amount" id="successAmount">KSH 0</div>
+    </div>
+
+    <div class="receipt-card">
+      <div class="receipt-row"><span class="r-label">Reference</span><span class="r-value mono" id="sucRef">—</span></div>
+      <div class="receipt-row"><span class="r-label">Date & Time</span><span class="r-value" id="sucDate">—</span></div>
+      <div class="receipt-row"><span class="r-label">Boost Applied</span><span class="r-value green" id="sucBoost">—</span></div>
+      <div class="receipt-row"><span class="r-label">Fee Paid</span><span class="r-value" id="sucFee">—</span></div>
+      <div class="receipt-row"><span class="r-label">Phone</span><span class="r-value" id="sucPhone">—</span></div>
+      <div class="receipt-row" style="border-bottom:none;padding-top:10px;">
+        <span></span><span class="status-badge">✓ COMPLETED</span>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-lg" onclick="navigate('packages')" style="margin-bottom:10px;">Boost Again</button>
+    <div class="actions-grid" style="grid-template-columns:1fr 1fr;">
+      <button class="btn btn-outline" onclick="navigate('landing')">🏠 Home</button>
+      <button class="btn btn-outline" onclick="shareSuccess()">🔗 Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- Register Page -->
+<div class="auth-page" id="page-register">
+  <div class="auth-header">
+    <div class="logo">FULIZA<span class="logo-red">BOOST</span></div>
+    <div class="tagline">Increase your Fuliza limit instantly</div>
+  </div>
+  <div class="auth-body">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <div class="auth-card-icon">👤</div>
+        <div>
+          <h2>Create Account</h2>
+          <p>Register to boost your Fuliza</p>
+        </div>
+      </div>
+      <div class="auth-card-body">
+        <div class="field-group">
+          <label class="field-label" for="regFirst">First Name</label>
+          <input type="text" id="regFirst" placeholder="John" />
+          <div class="field-error" id="regFirstErr">First name required</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="regLast">Last Name</label>
+          <input type="text" id="regLast" placeholder="Doe" />
+          <div class="field-error" id="regLastErr">Last name required</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="regPhone">M-Pesa Phone</label>
+          <div class="input-wrap">
+            <span class="input-icon">📞</span>
+            <input type="tel" id="regPhone" placeholder="0712345678" />
+          </div>
+          <div class="field-error" id="regPhoneErr">Valid phone required</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="regPassword">Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="regPassword" placeholder="Min. 6 chars" />
+            <button class="pwd-toggle" type="button" onclick="togglePwd('regPassword',this)">👁</button>
+          </div>
+          <div class="field-error" id="regPwdErr">Min 6 characters</div>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="doRegister()" style="margin-top:6px;">Create Account</button>
+      </div>
+      <div class="auth-card-foot">Have an account? <a onclick="navigate('login')">Login</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- Login Page -->
+<div class="auth-page" id="page-login">
+  <div class="auth-header">
+    <div class="logo">FULIZA<span class="logo-red">BOOST</span></div>
+    <div class="tagline">Increase your Fuliza limit instantly</div>
+  </div>
+  <div class="auth-body">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <div class="auth-card-icon">🔑</div>
+        <div>
+          <h2>Welcome Back</h2>
+          <p>Login to your account</p>
+        </div>
+      </div>
+      <div class="auth-card-body">
+        <div class="field-group">
+          <label class="field-label" for="loginPhone">M-Pesa Phone</label>
+          <div class="input-wrap">
+            <span class="input-icon">📞</span>
+            <input type="tel" id="loginPhone" placeholder="0712345678" />
+          </div>
+          <div class="field-error" id="loginPhoneErr">Phone required</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loginPassword">Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter password" />
+            <button class="pwd-toggle" type="button" onclick="togglePwd('loginPassword',this)">👁</button>
+          </div>
+          <div class="field-error" id="loginPwdErr">Password required</div>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="doLogin()" style="margin-top:4px;">Login</button>
+      </div>
+      <div class="auth-card-foot">No account? <a onclick="navigate('register')">Register</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
